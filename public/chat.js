@@ -90,6 +90,12 @@ $("#roomInput").on("input", () => {
     if (!currentRoom) return;
     socket.emit("typingRoom", { room: currentRoom, username });
 });
+$("#roomInput").on("keypress", function(e) {
+    if (e.which === 13) { // Enter key
+        e.preventDefault();
+        $("#sendRoom").click();
+    }
+});
 
 $("#sendPrivate").on("click", () => {
     const to_user = $("#toUser").val();
@@ -103,6 +109,12 @@ $("#privateInput").on("input", () => {
     const to_user = $("#toUser").val();
     if (!to_user) return;
     socket.emit("typingPrivate", { from_user: username, to_user });
+});
+$("#privateInput").on("keypress", function(e) {
+    if (e.which === 13) { // Enter key
+        e.preventDefault();
+        $("#sendPrivate").click();
+    }
 });
 
 // ---- socket listeners ----
