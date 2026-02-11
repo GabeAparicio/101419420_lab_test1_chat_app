@@ -115,7 +115,7 @@ $("#privateInput").on("keypress", function(e) {
         e.preventDefault();
         $("#sendPrivate").click();
     }
-});
+})
 
 // ---- socket listeners ----
 socket.on("system", (text) => {
